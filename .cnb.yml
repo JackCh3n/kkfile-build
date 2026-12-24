@@ -25,8 +25,8 @@
 #
 # 场景与版本语义（与 GitHub Actions 保持一致）
 # --------------------------------------------
-#   * main / master 分支 push -> 主线：构建 KK_VERSION 指定的版本（默认 5.0.2，
-#     源码取 tag v5.0.2，保证可复现），滚动发布到 Release tag `latest`
+#   * main / master 分支 push -> 主线：构建 KK_VERSION 指定的版本（默认 5.0.3，
+#     源码取 tag v5.0.3，保证可复现），滚动发布到 Release tag `latest`
 #   * git tag v*             -> 稳定版：从 tag 解析版本，发布到同名 Release（固化）
 #
 # ⚠️ tag_push 只匹配 glob "v*"，**不要**用兜底符 `$`：
@@ -73,14 +73,14 @@
 # KK_IMAGE_ARCH 用于在共用 stages 里区分架构（决定推哪个 arch tag、
 # 以及由哪条流水线负责发布 Release）
 .vars-amd64: &vars-amd64
-  KK_VERSION: "5.0.2"
+  KK_VERSION: "5.0.3"
   KK_IMAGE_ARCH: "amd64"
   MAVEN_MIRROR: aliyun
   # CNB runner 在国内，Gitee 镜像优先、GitHub 兜底
   KK_REPO_URLS: "https://gitee.com/kekingcn/file-online-preview.git https://github.com/kekingcn/kkFileView.git"
 
 .vars-arm64: &vars-arm64
-  KK_VERSION: "5.0.2"
+  KK_VERSION: "5.0.3"
   KK_IMAGE_ARCH: "arm64"
   MAVEN_MIRROR: aliyun
   KK_REPO_URLS: "https://gitee.com/kekingcn/file-online-preview.git https://github.com/kekingcn/kkFileView.git"
@@ -96,10 +96,10 @@
         case "$REF" in
           v*) VERSION="${REF#v}"; TAG="$REF"; TITLE="kkFileView ${VERSION}"; MK="false"
               echo ">>> 场景: 稳定版（tag=${REF}，版本=${VERSION}）" ;;
-          *)  echo "!!! 不支持的 tag 格式: ${REF}（应为 vx.y.z，如 v5.0.2）"; exit 1 ;;
+          *)  echo "!!! 不支持的 tag 格式: ${REF}（应为 vx.y.z，如 v5.0.3）"; exit 1 ;;
         esac
       else
-        VERSION="${KK_VERSION:-5.0.2}"
+        VERSION="${KK_VERSION:-5.0.3}"
         TAG="latest"
         TITLE="kkFileView ${VERSION} (latest)"
         MK="true"

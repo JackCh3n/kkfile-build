@@ -3,12 +3,12 @@
 # install.sh —— kkFileView 离线安装 / 原地升级脚本（发行包自包含，无需联网）
 #
 # 典型用法：
-#   tar -xzf kkfileview-5.0.2.tar.gz
-#   cd kkFileView-5.0.2
+#   tar -xzf kkfileview-5.0.3.tar.gz
+#   cd kkFileView-5.0.3
 #   sudo ./install.sh --start
 #
 # 也可以直接从 tar.gz 安装：
-#   sudo ./install.sh --from /path/to/kkfileview-5.0.2.tar.gz --start
+#   sudo ./install.sh --from /path/to/kkfileview-5.0.3.tar.gz --start
 #
 # 脚本会做这些事：
 #   1) 检查 Java（必须 21+，Spring Boot 3.5 + release=21 字节码）与 LibreOffice

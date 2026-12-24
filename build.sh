@@ -13,13 +13,13 @@
 #   ./build.sh shell                           # 进入编译镜像的交互式 shell（排障用）
 #
 # 示例：
-#   ./build.sh all                       # 默认版本 5.0.2，产出 dist/ 与 kkfileview:5.0.2
-#   ./build.sh build 5.0.2 v5.0.2        # 指定版本与 git ref
-#   ./build.sh image 5.0.2 linux/amd64   # 只构建 amd64 镜像
-#   ./build.sh smoke kkfileview:5.0.2
+#   ./build.sh all                       # 默认版本 5.0.3，产出 dist/ 与 kkfileview:5.0.3
+#   ./build.sh build 5.0.3 v5.0.3        # 指定版本与 git ref
+#   ./build.sh image 5.0.3 linux/amd64   # 只构建 amd64 镜像
+#   ./build.sh smoke kkfileview:5.0.3
 #
 # 环境变量：
-#   KK_VERSION      默认版本（默认 5.0.2）
+#   KK_VERSION      默认版本（默认 5.0.3）
 #   KK_REPO_URLS    候选源码地址，空格分隔
 #   MAVEN_MIRROR    aliyun(默认)|central|huawei|tencent|none|<url>
 #   DOCKER_BUILDKIT 默认 1
@@ -32,7 +32,7 @@ cd "$SCRIPT_DIR"
 DIST_DIR="${SCRIPT_DIR}/dist"
 BUILDER_IMAGE="kkfileview-builder:local"
 RUNTIME_IMAGE="kkfileview"
-DEFAULT_VERSION="${KK_VERSION:-5.0.2}"
+DEFAULT_VERSION="${KK_VERSION:-5.0.3}"
 DEFAULT_REPO_URLS="https://github.com/kekingcn/kkFileView.git https://gitee.com/kekingcn/file-online-preview.git"
 
 export DOCKER_BUILDKIT="${DOCKER_BUILDKIT:-1}"

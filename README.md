@@ -12,7 +12,7 @@
 
 | 分支 | 版本线 | JDK | 说明 |
 | --- | --- | --- | --- |
-| **`main`（本分支）** | 5.x（当前 5.0.2） | 21 | Spring Boot 3.5，有 actuator（`/actuator/health`） |
+| **`main`（本分支）** | 5.x（当前 5.0.3） | 21 | Spring Boot 3.5，有 actuator（`/actuator/health`） |
 | `4.x` | 4.4.0 / 4.3.0 / 4.2.1 / 4.2.0 / 4.1.0 | 8 | Spring Boot 2.4.2，**无 actuator**（探活用 `/`、4.1.0 用 `/index`） |
 
 两条版本线的构建体系差异较大（JDK、启动探活方式、发布标签），所以分开维护：
@@ -55,11 +55,11 @@
 发行包解包后的结构：
 
 ```
-kkFileView-5.0.2/
-├── bin/                      # 启动脚本 + kkFileView-5.0.2.jar
+kkFileView-5.0.3/
+├── bin/                      # 启动脚本 + kkFileView-5.0.3.jar
 │   ├── kkfileview-run.sh     # 前台启动包装脚本（systemd ExecStart 用）
 │   ├── startup.sh / shutdown.sh / showlog.sh / dev.sh / install.sh
-│   └── kkFileView-5.0.2.jar
+│   └── kkFileView-5.0.3.jar
 ├── config/application.properties   # 全部配置项都支持 KK_* 环境变量覆盖
 ├── log/
 ├── install.sh                # 本项目的离线安装脚本
@@ -80,6 +80,23 @@ Ubuntu 24.04 + OpenJDK 21 + LibreOffice（`libreoffice-nogui`）+ 中文字体
 | --- | --- | --- |
 | GitHub Actions | `ghcr.io/jackch3n/kkfile-build:<版本>`（主线另有 `:latest`） | `linux/amd64`（可选含 `linux/arm64`） |
 | CNB | `docker.cnb.cool/jackch3n/kkfile-build:<版本>`（主线另有 `:latest`） | `linux/amd64` + `linux/arm64` |
+
+---
+
+## 5.0.3 安全升级提示
+
+上游 `v5.0.3`（2026-10-08）是**安全修复版本**，默认收紧了两项管理端点配置：
+
+```properties
+management.endpoints.web.exposure.include = health
+management.endpoint.health.show-details = never
+```
+
+* **新装**：发行包内的 `application.properties` 已是收紧后的默认值，无需额外处理
+* **原地升级**：`install.sh` 默认保留旧配置（备份后还原）。从 5.0.2 及更早版本升级时，
+  旧配置里通常还是 `health,info,metrics` / `always`，请手动改成上面的收紧值；
+  `smoke-test.sh` 的 `/actuator/health` 探活仍可用（`health` 端点保留，只隐藏细节）
+* `/directory` 接口已在 5.0.3 移除，内置压缩包目录预览不受影响
 
 ---
 
@@ -111,8 +128,8 @@ KK_IMAGE=docker.cnb.cool/jackch3n/kkfile-build:latest docker compose up -d
 ### 离线安装（裸机 / 内网）
 
 ```bash
-tar -xzf kkfileview-5.0.2.tar.gz
-cd kkFileView-5.0.2
+tar -xzf kkfileview-5.0.3.tar.gz
+cd kkFileView-5.0.3
 
 # 先自检（不需要 root，不改动系统）
 ./install.sh --check
@@ -127,7 +144,7 @@ journalctl -u kkfileview -f
 也可以直接从压缩包安装：
 
 ```bash
-sudo ./install.sh --from /path/to/kkfileview-5.0.2.tar.gz --start
+sudo ./install.sh --from /path/to/kkfileview-5.0.3.tar.gz --start
 ```
 
 `install.sh` 常用参数：
@@ -173,10 +190,10 @@ sudo ./install.sh --from /path/to/kkfileview-5.0.2.tar.gz --start
 示例：
 
 ```bash
-./build.sh all                        # 默认 5.0.2，全流程
+./build.sh all                        # 默认 5.0.3，全流程
 ./build.sh build 5.0.1 v5.0.1         # 指定版本与 git ref
-./build.sh image 5.0.2 linux/amd64    # 只构建 amd64 镜像
-./build.sh native 5.0.2 central       # 用 Maven 中央仓库原生编译
+./build.sh image 5.0.3 linux/amd64    # 只构建 amd64 镜像
+./build.sh native 5.0.3 central       # 用 Maven 中央仓库原生编译
 ```
 
 ### 只用编译镜像
@@ -189,14 +206,14 @@ docker run --rm \
   -v "$PWD/dist:/opt/dist" \
   -v "$HOME/.m2:/root/.m2" \
   kkfileview-builder:local \
-  --version 5.0.2 --output /opt/dist
+  --version 5.0.3 --output /opt/dist
 ```
 
 `build-kkfileview.sh` 主要参数：
 
 | 参数 | 说明 |
 | --- | --- |
-| `--version VER` | 版本号（如 `5.0.2`），默认据此推导 git tag `v5.0.2` |
+| `--version VER` | 版本号（如 `5.0.3`），默认据此推导 git tag `v5.0.3` |
 | `--ref REF` | 显式指定 git ref（tag / 分支 / commit），优先级高于 `--version` |
 | `--repo-url URLS` | 候选源码地址，空格或逗号分隔，按序尝试（默认 GitHub + Gitee 双源） |
 | `--maven-mirror NAME` | `aliyun`(默认) / `central` / `huawei` / `tencent` / `none` / 自定义 URL |
@@ -209,7 +226,7 @@ docker run --rm \
 
 1. **工具链检查**：JDK ≥ 21（项目 `maven.compiler.release=21`）
 2. **版本一致性**：`--version` 与源码 `pom.xml` 版本不一致直接报错，
-   避免产出「文件名写 5.0.2、里面其实是别的版本」
+   避免产出「文件名写 5.0.3、里面其实是别的版本」
 3. **静态校验**：`unzip -t` 校验 jar 完整性、确认 `BOOT-INF/classes/cn/keking/ServerMain.class`
    与 `BOOT-INF/lib/` 存在、jar 体积下限
 4. **运行时冒烟测试**（`build.sh smoke` / CI）：起容器并探活 —— 5.x 走
@@ -234,7 +251,7 @@ docker run --rm \
 `image` 构建并推送 GHCR → `smoke` 拉取刚推送的镜像起容器探活；
 `release` 与 `image` 并行，负责把发行包发到 GitHub Releases。
 
-`KK_VERSION` 在 workflow 的 `env` 里（默认 `5.0.2`）。**主线也固定从
+`KK_VERSION` 在 workflow 的 `env` 里（默认 `5.0.3`）。**主线也固定从
 `v<KK_VERSION>` 这个 tag 取源码**，保证「同一个版本号永远编译同一份代码」；
 上游发布新版本时改这一个变量即可。
 
@@ -344,8 +361,8 @@ git remote add cnb    https://cnb.cool/jackch3n/kkfile-build.git
 ### 发布一个稳定版
 
 ```bash
-git tag v5.0.2
-git push origin v5.0.2
+git tag v5.0.3
+git push origin v5.0.3
 ```
 
 ### 跟随上游升级版本

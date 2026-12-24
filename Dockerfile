@@ -8,7 +8,7 @@
 # 用法：
 #   docker build -t kkfileview-builder:local -f Dockerfile .
 #   docker run --rm -v "$PWD/dist:/opt/dist" -v "$HOME/.m2:/root/.m2" \
-#     kkfileview-builder:local --version 5.0.2 --output /opt/dist
+#     kkfileview-builder:local --version 5.0.3 --output /opt/dist
 #
 # 关键设计
 # ---------

@@ -16,14 +16,14 @@
 # 因为它需要仓库里的 assets/ 与 install.sh —— 而编译镜像里并没有这些文件。
 #
 # 用法示例：
-#   build-kkfileview.sh --version 5.0.2 --output /opt/dist
+#   build-kkfileview.sh --version 5.0.3 --output /opt/dist
 #   build-kkfileview.sh --ref master  --maven-mirror central
 #   build-kkfileview.sh --offline-src /opt/src/kkFileView --output ./dist
 # =============================================================================
 set -euo pipefail
 
 SCRIPT_VERSION="1.0.0"
-DEFAULT_VERSION="5.0.2"
+DEFAULT_VERSION="5.0.3"
 # 默认源码地址（按顺序尝试，任一可用即继续）：CNB/国内网络优先走 Gitee 镜像
 DEFAULT_REPO_URLS="https://github.com/kekingcn/kkFileView.git https://gitee.com/kekingcn/file-online-preview.git"
 
@@ -65,8 +65,8 @@ usage() {
   build-kkfileview.sh [选项]
 
 选项：
-  --version VER        kkFileView 版本，如 5.0.2；也可传 main/master 等分支名
-                       （默认 5.0.2，可用环境变量 KK_VERSION 覆盖）
+  --version VER        kkFileView 版本，如 5.0.3；也可传 main/master 等分支名
+                       （默认 5.0.3，可用环境变量 KK_VERSION 覆盖）
   --ref REF            git ref（tag / 分支 / commit），显式指定时优先级高于 --version
   --repo-url URLS      候选源码地址，空格或逗号分隔，按顺序尝试
                        （默认 github + gitee 两个官方镜像）

@@ -10,8 +10,8 @@
 #
 # 场景与版本语义
 # --------------
-#   * push 到 main/master -> 主线：构建 KK_VERSION 指定的稳定版本（默认 5.0.2，
-#     从 tag v5.0.2 取源码，保证可复现），滚动发布到 Release tag `latest`，
+#   * push 到 main/master -> 主线：构建 KK_VERSION 指定的稳定版本（默认 5.0.3，
+#     从 tag v5.0.3 取源码，保证可复现），滚动发布到 Release tag `latest`，
 #     镜像打 `latest` 与 `<版本>` 两个 tag
 #   * push tag v*         -> 稳定版：从 tag 名解析版本，发布到同名 Release（固化），
 #     镜像打 `<版本>` 与 `v<版本>` 两个 tag
@@ -34,7 +34,7 @@ on:
       version:
         description: "kkFileView 版本号（同时决定源码 tag v<版本>）"
         required: false
-        default: "5.0.2"
+        default: "5.0.3"
       ref:
         description: "git ref（留空 = v<版本>；可填 master / v5.0.1 / commit）"
         required: false
@@ -70,7 +70,7 @@ concurrency:
 
 env:
   # 主线默认构建的版本；上游发新版本时改这里即可
-  KK_VERSION: "5.0.2"
+  KK_VERSION: "5.0.3"
   # 源码地址：按顺序尝试（GitHub 优先，Gitee 作兜底）
   KK_REPO_URLS: "https://github.com/kekingcn/kkFileView.git https://gitee.com/kekingcn/file-online-preview.git"
   # GitHub runner 访问 Maven Central 更快，这里不用国内镜像
@@ -110,7 +110,7 @@ jobs:
             REF="${{ github.ref_name }}"
             case "$REF" in
               v*) VERSION="${REF#v}" ;;
-              *) echo "::error::tag 必须以 v 开头（例如 v5.0.2），当前为 $REF"; exit 1 ;;
+              *) echo "::error::tag 必须以 v 开头（例如 v5.0.3），当前为 $REF"; exit 1 ;;
             esac
           else
             SCENE="mainline"
