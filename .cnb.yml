@@ -252,6 +252,16 @@
       [ "$OK" = "yes" ] || { echo "!!! Release 创建失败（tag=${TAG}）"; exit 1; }
       echo ">>> Release ${TAG} 就绪"
 
+  # 上传前先清空该 Release 下的旧附件：换版本后文件名不同（如 5.0.2 -> 5.0.3），
+  # attachments 插件只会新增/覆盖同名文件，旧版本的附件会与新版共存。
+  # 不传 attachments 表示删除该 Release 的全部附件（cnbcool/attachments 的 DELETE 模式）。
+  - name: delete-old-attachments
+    if: '[ "${KK_IMAGE_ARCH}" = "amd64" ]'
+    image: cnbcool/attachments:latest
+    settings:
+      type: DELETE
+      tag: ${RELEASE_TAG}
+
   # 上传发行包为 Release 附件
   - name: upload-attachments
     if: '[ "${KK_IMAGE_ARCH}" = "amd64" ]'
