@@ -256,6 +256,14 @@
       [ "$OK" = "yes" ] || { echo "!!! Release 创建失败（tag=${TAG}）"; exit 1; }
       echo ">>> Release ${TAG} 就绪"
 
+  # 上传前先清空该 Release 下的旧附件（换版本后文件名不同，插件只新增不清理）
+  - name: delete-old-attachments
+    if: '[ "${KK_IMAGE_ARCH}" = "amd64" ]'
+    image: cnbcool/attachments:latest
+    settings:
+      type: DELETE
+      tag: ${RELEASE_TAG}
+
   # 上传发行包为 Release 附件
   - name: upload-attachments
     if: '[ "${KK_IMAGE_ARCH}" = "amd64" ]'
