@@ -444,6 +444,8 @@ jobs:
           publish() {
             local tag="$1" rid aid name
             rid="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" -q '.id' 2>/dev/null || true)"
+            # gh api 在 404 时会把错误 JSON 打到 stdout，这里只接受纯数字 id，否则视为不存在
+            case "$rid" in ''|*[!0-9]*) rid="" ;; esac
             if [ -n "$rid" ]; then
               echo ">>> Release $tag 已存在（id=${rid}），清理旧附件后重新上传"
               # 旧版本附件名与本次不同时 --clobber 覆盖不到，先用 API 全部删掉
